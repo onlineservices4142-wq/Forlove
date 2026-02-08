@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Ramzan Mubarak</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:Arial, sans-serif;
+    text-align:center;
+}
+
+/* Advertisement */
+.ad-box{
+    background:#111;
+    padding:12px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.ad-box a{
+    display:block;
+    background:#ffcc00;
+    color:#000;
+    padding:14px;
+    font-weight:bold;
+    text-decoration:none;
+    border-radius:6px;
+    animation:blink 0.7s infinite;
+}
+@keyframes blink{50%{opacity:0.3;}}
+
+/* Image + input wrapper */
+.media-box{
+    width:100%;
+    max-width:420px;
+    margin:15px auto 0;
+}
+.media-box img{
+    width:100%;
+    border-radius:14px;
+    display:block;
+}
+.media-box input{
+    margin-top:12px;
+    padding:12px;
+    width:90%;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+}
+
+/* Dua text (MORE DOWN) */
+.msg{
+    margin:40px 15px 25px;
+    font-weight:bold;
+    color:red;
+    font-size:16px;
+    line-height:1.6;
+}
+
+/* Share button */
+.share{
+    position:fixed;
+    bottom:15px;
+    width:100%;
+}
+.share button{
+    background:#25D366;
+    color:#fff;
+    padding:10px 22px;
+    font-size:15px;
+    border:none;
+    border-radius:26px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+}
+.share img{
+    width:20px;
+    height:20px;
+}
+
+/* Firecracker */
+.spark{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:#ffcc00;
+    border-radius:50%;
+    animation:burst 1.5s linear infinite;
+}
+.spark.big{
+    width:10px;
+    height:10px;
+}
+@keyframes burst{
+    0%{transform:scale(0);opacity:1;}
+    100%{transform:scale(4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADVERTISEMENT -->
+<div class="ad-box">
+    <a href="https://www.effectivegatecpm.com/t8ikjp8e3h?key=28d02a006ae239445408ddf1cc6c4942" target="_blank">
+         Click Here for Ramzan offer
+    </a>
+</div>
+
+<!-- IMAGE + NAME INPUT TOGETHER -->
+<div class="media-box">
+    <img src="trexo.png" alt="Ramzan Image">
+    <input type="text" id="username" placeholder="Type your name here">
+</div>
+
+<!-- DUA -->
+<div class="msg">
+Advance Ramzan Mubarak to you and your family.  
+May Allah bless you with countless blessings.
+</div>
+
+<!-- SHARE -->
+<div class="share">
+<button onclick="shareNow()">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+    Share
+</button>
+</div>
+
+<script>
+function shareNow(){
+    let name=document.getElementById("username").value.trim();
+    if(name===""){
+        alert("Please enter your name");
+        return;
+    }
+
+    let text =
+    "Advance Ramzan Mubarak from " + name +
+    ". May Allah bless you and your family with peace and happiness.";
+
+    if(navigator.share){
+        navigator.share({ text:text });
+    }else{
+        window.location.href =
+        "https://wa.me/?text=" + encodeURIComponent(text);
+    }
+}
+
+/* Firecracker visuals */
+for(let i=0;i<12;i++){
+    let s=document.createElement("div");
+    s.className="spark";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=Math.random()+"s";
+    document.body.appendChild(s);
+}
+for(let i=0;i<4;i++){
+    let b=document.createElement("div");
+    b.className="spark big";
+    b.style.left=Math.random()*100+"vw";
+    b.style.top=Math.random()*100+"vh";
+    b.style.animationDelay=Math.random()+"s";
+    document.body.appendChild(b);
+}
+</script>
+
+</body>
+</html>
